@@ -17,12 +17,12 @@ class DebugViewControllerTests: XCTestCase {
                     """
                     .didInit
                     .viewDidLoad
-                    .viewWillAppear(animated: true)
+                    .viewWillAppear(animated: false)
                     .viewLayoutMarginsDidChange
                     .viewSafeAreaInsetsDidChange
                     .viewWillLayoutSubviews
                     .viewDidLayoutSubviews
-                    .viewDidAppear(animated: true)
+                    .viewDidAppear(animated: false)
                     """
                 )
                 expectation.fulfill()

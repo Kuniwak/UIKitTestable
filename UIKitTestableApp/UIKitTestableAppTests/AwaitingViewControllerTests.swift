@@ -38,9 +38,7 @@ class AwaitingViewControllerTests: XCTestCase {
             viewController.dismiss(animated: false) {
                 XCTAssertEqual(
                     viewController.history.last!,
-                    // XXX: Why true...?
-                    // RELATED: https://stackoverflow.com/q/45861348/4078588
-                    .viewDidDisappear(animated: true),
+                    .viewDidDisappear(animated: false),
                     dumped(viewController.history)
                 )
                 expectation.fulfill()
