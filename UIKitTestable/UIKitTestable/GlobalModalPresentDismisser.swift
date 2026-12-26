@@ -1,3 +1,6 @@
+import UIKit
+
+
 /// A mix-in class between `GlobalModalPresenterProtocol` and `GlobalModalDismisserProtocol`.
 /// This class does not have variations for any stubs or spies because these variations
 /// can be created using stubs and spies for each global presenter and dismisser.

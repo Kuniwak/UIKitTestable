@@ -2,7 +2,7 @@ UIKitTestable
 =============
 
 ![Swift 5.0 compatible](https://img.shields.io/badge/Swift%20version-5.0-green.svg)
-![Carthage](https://img.shields.io/badge/Carthage-compatible-green.svg)
+![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![MIT license](https://img.shields.io/badge/lisence-MIT-yellow.svg)](https://github.com/Kuniwak/UIKitTestable/blob/master/LICENSE)
 [![Build Status](https://app.bitrise.io/app/cf31463e6b553102/status.svg?token=61qotT9hVzPoG4N-9TWU7A&branch=master)](https://app.bitrise.io/app/cf31463e6b553102)
 
@@ -122,25 +122,21 @@ Documentations
 
 - [Full documentations for `master`](https://kuniwak.github.io/UIKitTestable/UIKitTestable/index.html)
 
-You can re-generate the docs by `./tools/generate-docs` on this repository.
-
 
 
 Installation
 ------------
-### Carthage
+### Swift Package Manager
 
-Add the following line to your `Cartfile`:
+Add the package to the `dependencies` in your `Package.swift`:
 
+```swift
+.package(url: "https://github.com/Kuniwak/UIKitTestable.git", from: "1.1.0"),
 ```
-github "Kuniwak/UIKitTestable"
-```
 
+Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.
 
-
-### CocoaPods
-
-Not supported yet. If you want to support CocoaPods, please send the patch.
+The package provides two libraries: `UIKitTestable`, and `UIKitAssertions`, which contains helpers for tests.
 
 
 
