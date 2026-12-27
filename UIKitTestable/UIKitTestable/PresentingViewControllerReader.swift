@@ -5,6 +5,7 @@ import UIKit
 /// A protocol for wrapper class that encapsulate a getter for `UIViewController.presentingViewController`.
 /// You can use some stubs or spies instead of actual classes for testing.
 /// - SeeAlso: `PresentingViewControllerReaderUsages`.
+@MainActor
 public protocol PresentingViewControllerReaderProtocol {
     /// The view controller that presented this view controller.
     /// - SeeAlso: [Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uiviewcontroller/1621430-presentingviewcontroller#)
@@ -14,6 +15,7 @@ public protocol PresentingViewControllerReaderProtocol {
 
 
 /// Returns a stub that do nothing.
+@MainActor
 public func stub(
     willReturn presentingViewController: WeakOrUnowned<UIViewController> = .empty()
 ) -> PresentingViewControllerReaderStub {
@@ -25,6 +27,7 @@ public func stub(
 /// A protocol for wrapper class that encapsulate a getter for `UIViewController.presentingViewController`.
 /// You can replace the class with a stub or spy for testing.
 /// - SeeAlso: `PresentingViewControllerReaderUsages`.
+@MainActor
 public final class PresentingViewControllerReader: PresentingViewControllerReaderProtocol {
     private let viewController: WeakOrUnowned<UIViewController>
 

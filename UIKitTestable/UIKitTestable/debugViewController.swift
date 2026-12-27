@@ -19,6 +19,7 @@ import UIKit
 
  ```
  */
+@MainActor
 public func debugViewController() -> ObservationViewController {
     return debugViewController(forWritingTo: StdoutPrinter())
 }
@@ -26,6 +27,7 @@ public func debugViewController() -> ObservationViewController {
 
 
 /// debugViewController for its tests.
+@MainActor
 internal func debugViewController(forWritingTo printer: PrinterProtocol) -> ObservationViewController {
     return ObservationViewController { _, event in
         printer.print(event.debugDescription)

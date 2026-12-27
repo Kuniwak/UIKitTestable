@@ -6,6 +6,7 @@ import UIKit
 ///     - viewController: An view controller to need to see its information.
 /// - Returns: The type name of the view controller with the memory address of its instance For example,
 ///   `"UIKitTestableTests.DebugTests.ExampleViewController at 0x7f9235564fb"`
+@MainActor
 public func info(of viewController: UIViewController) -> String {
     return "\(typeName(of: viewController)) at \(address(of: viewController))"
 }
@@ -64,6 +65,7 @@ public func dumped(_ x: Any) -> String {
 /// - Parameters:
 ///     - viewControllers: `UIViewController`s.
 /// - Returns: A result of `Swift.dump()` as a String.
+@MainActor
 public func dumped(viewControllers: [UIViewController]) -> String {
     return dumped(viewControllers.map(info(of:)))
 }

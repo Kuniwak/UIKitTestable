@@ -20,6 +20,9 @@ public final class CountedViewController: UIViewController {
 
 
     deinit {
-        CountedViewController.numberOfLiving -= 1
+        // NOTE: UIKit releases its objects on the main thread.
+        MainActor.assumeIsolated {
+            CountedViewController.numberOfLiving -= 1
+        }
     }
 }

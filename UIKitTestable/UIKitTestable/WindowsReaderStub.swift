@@ -5,6 +5,7 @@ import UIKit
 /// A stub class for `WindowsReader`.
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// - SeeAlso: `WindowsReaderUsages`
+@MainActor
 public final class WindowsReaderStub: WindowsReaderProtocol {
     /// UIWindows will be returned.
     public var nextResult: [WeakOrUnownedOrStrong<UIWindow>]

@@ -20,6 +20,9 @@ public final class CountedWindow: UIWindow {
 
 
     deinit {
-        CountedWindow.numberOfLiving -= 1
+        // NOTE: UIKit releases its objects on the main thread.
+        MainActor.assumeIsolated {
+            CountedWindow.numberOfLiving -= 1
+        }
     }
 }

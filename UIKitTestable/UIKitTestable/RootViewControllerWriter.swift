@@ -4,6 +4,7 @@ import UIKit
 
 /// A protocol for wrapper class that encapsulate a setter for `UIWindow.rootViewController`.
 /// You can use some stubs or spies instead of actual classes for testing.
+@MainActor
 public protocol RootViewControllerWriterProtocol: AnyObject {
     /// Replace the rootViewController to the specified one.
     /// - SeeAlso: [Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uiwindow/1621581-rootviewcontroller#)
@@ -20,24 +21,28 @@ public protocol RootViewControllerWriterProtocol: AnyObject {
 
 
 /// Returns a stub that can call a last completion manually.
+@MainActor
 public func manualStub() -> RootViewControllerWriterManualStub {
     return RootViewControllerWriterManualStub()
 }
 
 
 /// Returns a stub that call the given completion immediately.
+@MainActor
 public func syncStub() -> RootViewControllerWriterSyncStub {
     return RootViewControllerWriterSyncStub()
 }
 
 
 /// Returns a stub that call the given completion asynchronously.
+@MainActor
 public func asyncStub() -> RootViewControllerWriterAsyncStub {
     return RootViewControllerWriterAsyncStub()
 }
 
 
 /// Returns a stub that will never call the given completion.
+@MainActor
 public func neverStub() -> RootViewControllerWriterNeverStub {
     return RootViewControllerWriterNeverStub()
 }
@@ -46,6 +51,7 @@ public func neverStub() -> RootViewControllerWriterNeverStub {
 
 /// A wrapper class that encapsulate a setter for `UIWindow.rootViewController`.
 /// You can replace the class to the stub or spy for testing.
+@MainActor
 public final class WindowRootViewControllerWriter: RootViewControllerWriterProtocol {
     // NOTE: References to UIWindow must be weak or unowned. Because UIWindow have a UIViewController as their
     //       rootViewController, so memory are leaked if the UIViewController has a instance of the class.
