@@ -1,3 +1,6 @@
+import UIKit
+
+
 /// Returns debug information for the specified view controller.
 /// - Parameters:
 ///     - viewController: An view controller to need to see its information.

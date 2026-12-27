@@ -1,3 +1,6 @@
+import UIKit
+
+
 /// An error that thrown when trying to call a completion but the completion is nil.
 public struct NoSuchCompletions: Error, Equatable {
     public init() {}
