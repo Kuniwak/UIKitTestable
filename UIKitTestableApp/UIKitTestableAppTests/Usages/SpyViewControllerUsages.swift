@@ -3,6 +3,7 @@ import UIKitTestable
 import UIKitAssertions
 
 
+@MainActor
 class SpyViewControllerUsages: XCTestCase {
     func testUsage() {
         let expectation = self.expectation(description: "Awaiting to present a spy view controller")

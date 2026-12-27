@@ -24,6 +24,7 @@ public struct NoSuchDestinationViewControllerInNavigationStack: Error, CustomStr
     }
 
 
+    @MainActor
     public init(
         navigationController: UINavigationController,
         destinationViewController: UIViewController

@@ -6,9 +6,10 @@ import UIKit
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions can be called manually.
 /// - SeeAlso: `URLOpenerUsages`
+@MainActor
 public final class URLOpenerManualStub: URLOpenerProtocol {
     /// A last completion if exists.
-    private var completion: ((Bool) -> Void)?
+    private var completion: (@MainActor @Sendable (Bool) -> Void)?
 
 
     /// Returns a newly initialized stub.`
@@ -20,13 +21,13 @@ public final class URLOpenerManualStub: URLOpenerProtocol {
 
 
     /// Does nothing.
-    public func open(url: URL, completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         self.completion = completion
     }
 
 
     /// Does nothing.
-    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         self.completion = completion
     }
 
@@ -49,6 +50,7 @@ public final class URLOpenerManualStub: URLOpenerProtocol {
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be called immediately.
 /// - SeeAlso: `URLOpenerUsages`
+@MainActor
 public final class URLOpenerSyncStub: URLOpenerProtocol {
     /// A next callback argument.
     public var nextCallbackArgument: Bool
@@ -67,13 +69,13 @@ public final class URLOpenerSyncStub: URLOpenerProtocol {
 
 
     /// Does nothing but the completion will be called immediately.
-    public func open(url: URL, completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         completion(self.nextCallbackArgument)
     }
 
 
     /// Does nothing but the completion will be called immediately.
-    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         completion(self.nextCallbackArgument)
     }
 }
@@ -84,6 +86,7 @@ public final class URLOpenerSyncStub: URLOpenerProtocol {
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be called asynchronously.
 /// - SeeAlso: `URLOpenerUsages`
+@MainActor
 public final class URLOpenerAsyncStub: URLOpenerProtocol {
     /// A next callback argument.
     public var nextCallbackArgument: Bool
@@ -102,7 +105,7 @@ public final class URLOpenerAsyncStub: URLOpenerProtocol {
 
 
     /// Does nothing but the completion will be called asynchronously.
-    public func open(url: URL, completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         DispatchQueue.main.async {
             completion(self.nextCallbackArgument)
         }
@@ -110,7 +113,7 @@ public final class URLOpenerAsyncStub: URLOpenerProtocol {
 
 
     /// Does nothing but the completion will be called asynchronously.
-    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         DispatchQueue.main.async {
             completion(self.nextCallbackArgument)
         }
@@ -123,6 +126,7 @@ public final class URLOpenerAsyncStub: URLOpenerProtocol {
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be never called.
 /// - SeeAlso: `URLOpenerUsages`
+@MainActor
 public final class URLOpenerNeverStub: URLOpenerProtocol {
     /// Returns a newly initialized stub.`
     public init() {}
@@ -133,9 +137,9 @@ public final class URLOpenerNeverStub: URLOpenerProtocol {
 
 
     /// Does nothing but the completion will be never called.
-    public func open(url: URL, completion: @escaping (Bool) -> Void) {}
+    public func open(url: URL, completion: @escaping @MainActor @Sendable (Bool) -> Void) {}
 
 
     /// Does nothing but the completion will be never called.
-    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping (Bool) -> Void) {}
+    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping @MainActor @Sendable (Bool) -> Void) {}
 }

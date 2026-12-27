@@ -5,6 +5,7 @@ import UIKit
 /// This class does not have variations for any stubs or spies because these variations
 /// can be created using stubs and spies for each global presenter and dismisser.
 /// - SeeAlso: `WindowModalPresentDismisser`.
+@MainActor
 public final class GlobalModalPresentDismisser {
     /// A delegated `GlobalModalPresenter`.
     public var globalPresenter: GlobalModalPresenterProtocol

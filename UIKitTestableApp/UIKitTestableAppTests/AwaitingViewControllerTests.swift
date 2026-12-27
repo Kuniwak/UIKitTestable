@@ -5,6 +5,7 @@ import UIKitAssertions
 
 
 
+@MainActor
 class AwaitingViewControllerTests: XCTestCase {
     func testAwaitAnyViewController() {
         let expectation = self.expectation(description: "testAwaitViewDidLoad")

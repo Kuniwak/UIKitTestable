@@ -5,6 +5,7 @@ import UIKit
 /// A protocol for wrapper classes that encapsulate `UIViewController#dismiss(animated: Bool)`.
 /// You can use some stubs or spies instead of actual classes for testing.
 /// - SeeAlso: [`ModalDismisserUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/ModalDismisserUsages.html).
+@MainActor
 public protocol ModalDismisserProtocol {
     /// Dismisses the presented view controller.
     /// This method behave like `UIViewController#dismiss(animated: Bool)`
@@ -18,18 +19,21 @@ public protocol ModalDismisserProtocol {
 
 
 /// Returns a stub that call the given completion immediately.
+@MainActor
 public func syncStub() -> ModalDismisserSyncStub {
     return ModalDismisserSyncStub()
 }
 
 
 /// Returns a stub that call the given completion asynchronously.
+@MainActor
 public func asyncStub() -> ModalDismisserAsyncStub {
     return ModalDismisserAsyncStub()
 }
 
 
 /// Returns a stub that will never call the given completion.
+@MainActor
 public func neverStub() -> ModalDismisserNeverStub {
     return ModalDismisserNeverStub()
 }
@@ -39,6 +43,7 @@ public func neverStub() -> ModalDismisserNeverStub {
 /// A wrapper class to encapsulate a implementation of `UIViewController#disiss(animated: Bool)`.
 /// You can replace the class with the stub or spy for testing.
 /// - SeeAlso: [`ModalDismisserUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/ModalDismisserUsages.html).
+@MainActor
 public final class ModalDismisser: ModalDismisserProtocol {
     private let viewController: WeakOrUnowned<UIViewController>
 

@@ -4,6 +4,7 @@ import UIKit
 
 /// A protocol for wrapper classes that encapsulate a getter of rootViewController.
 /// You can use some stubs or spies instead of actual classes for testing.
+@MainActor
 public protocol RootViewControllerReaderProtocol: AnyObject {
     /// The root view controller.
     var rootViewController: UIViewController? { get }
@@ -12,6 +13,7 @@ public protocol RootViewControllerReaderProtocol: AnyObject {
 
 
 /// Returns a stub that always return the specified view controllers.
+@MainActor
 public func stub(
     willReturn viewController: WeakOrUnownedOrStrong<UIViewController> = .empty()
 ) -> RootViewControllerReaderStub {
@@ -22,6 +24,7 @@ public func stub(
 
 /// A protocol for wrapper classes that encapsulate a getter of rootViewController.
 /// You can use some stubs or spies instead of actual classes for testing.
+@MainActor
 public final class WindowRootViewControllerReader: RootViewControllerReaderProtocol {
     private let window: WeakOrUnowned<UIWindow>
 

@@ -5,9 +5,11 @@ import UIKitTestable
 
 /// An live usages for `ModalDismisser`s.
 /// You can see the the actual code by clicking "Show on GitHub".
+@MainActor
 class ModalDismisserUsages: XCTestCase {
     /// An example class that use `ModalDismisser`.
     /// It can be a ViewModel or Presenter (in MVP) or Router or whatever you want.
+    @MainActor
     class AnyViewModelOrPresenterOrWhatever {
         /// A `ModalDismisser` should held as a read-only private stored property.
         private let dismisser: ModalDismisserProtocol

@@ -3,6 +3,7 @@ import UIKit
 import UIKitTestable
 
 
+@MainActor
 class DebugTests: XCTestCase {
     class ExampleViewController: UIViewController {}
 

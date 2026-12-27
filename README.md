@@ -1,7 +1,7 @@
 UIKitTestable
 =============
 
-![Swift 5.0 compatible](https://img.shields.io/badge/Swift%20version-5.0-green.svg)
+![Swift 6.0 compatible](https://img.shields.io/badge/Swift%20version-6.0-green.svg)
 ![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![MIT license](https://img.shields.io/badge/lisence-MIT-yellow.svg)](https://github.com/Kuniwak/UIKitTestable/blob/master/LICENSE)
 [![Build Status](https://app.bitrise.io/app/cf31463e6b553102/status.svg?token=61qotT9hVzPoG4N-9TWU7A&branch=master)](https://app.bitrise.io/app/cf31463e6b553102)
@@ -131,7 +131,7 @@ Installation
 Add the package to the `dependencies` in your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Kuniwak/UIKitTestable.git", from: "1.1.0"),
+.package(url: "https://github.com/Kuniwak/UIKitTestable.git", from: "2.0.0"),
 ```
 
 Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.

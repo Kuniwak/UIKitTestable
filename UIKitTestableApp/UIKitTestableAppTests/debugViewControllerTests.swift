@@ -4,6 +4,7 @@ import UIKitAssertions
 
 
 
+@MainActor
 class DebugViewControllerTests: XCTestCase {
     func testPrint() {
         let expectation = self.expectation(description: "Awaiting debugViewController presentations")
