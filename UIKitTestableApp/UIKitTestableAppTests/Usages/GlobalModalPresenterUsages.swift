@@ -5,9 +5,11 @@ import UIKitTestable
 
 /// An live usages for `GlobalModalPresenter`s.
 /// You can see the the actual code by clicking "Show on GitHub".
+@MainActor
 class GlobalModalPresenterUsages: XCTestCase {
     /// An example class that use `GlobalModalPresenter`.
     /// It can be a ViewModel or Presenter (in MVP) or Router or whatever you want.
+    @MainActor
     class AnyViewModelOrPresenterOrWhatever {
         /// A `GlobalModalPresenter` should held as a read-only private stored property.
         private let globalPresenter: GlobalModalPresenterProtocol

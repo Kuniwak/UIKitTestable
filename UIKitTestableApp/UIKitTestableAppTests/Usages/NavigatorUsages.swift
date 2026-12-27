@@ -5,9 +5,11 @@ import UIKitTestable
 
 /// An live usages for `Navigator`s.
 /// You can see the the actual code by clicking "Show on GitHub".
+@MainActor
 class NavigatorUsages: XCTestCase {
     /// An example class that use `Navigator`.
     /// It can be a ViewModel or Presenter (in MVP) or Router or whatever you want.
+    @MainActor
     class AnyViewModelOrPresenterOrWhatever {
         /// A `Navigator` should held as a read-only private stored property.
         private let navigator: NavigatorProtocol

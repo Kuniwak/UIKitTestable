@@ -6,6 +6,7 @@ import UIKit
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions can be called manually.
 /// - SeeAlso: [`GlobalModalPresenterUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/GlobalModalPresenterUsages.html).
+@MainActor
 public final class GlobalModalPresenterManualStub: GlobalModalPresenterProtocol {
     /// The last completion if exists.
     private var completion: (() -> Void)?
@@ -41,6 +42,7 @@ public final class GlobalModalPresenterManualStub: GlobalModalPresenterProtocol 
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be called immediately.
 /// - SeeAlso: [`GlobalModalPresenterUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/GlobalModalPresenterUsages.html).
+@MainActor
 public final class GlobalModalPresenterSyncStub: GlobalModalPresenterProtocol {
     /// Returns a newly initialized stub.`
     public init() {}
@@ -62,6 +64,7 @@ public final class GlobalModalPresenterSyncStub: GlobalModalPresenterProtocol {
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be called asynchronously.
 /// - SeeAlso: [`GlobalModalPresenterUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/GlobalModalPresenterUsages.html).
+@MainActor
 public final class GlobalModalPresenterAsyncStub: GlobalModalPresenterProtocol {
     /// Returns a newly initialized stub.`
     public init() {}
@@ -85,6 +88,7 @@ public final class GlobalModalPresenterAsyncStub: GlobalModalPresenterProtocol {
 /// This class does nothing so it is useful to prevent side-effects for testing.
 /// Given completions will be never called.
 /// - SeeAlso: [`GlobalModalPresenterUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/GlobalModalPresenterUsages.html).
+@MainActor
 public final class GlobalModalPresenterNeverStub: GlobalModalPresenterProtocol {
     /// Returns a newly initialized stub.`
     public init() {}

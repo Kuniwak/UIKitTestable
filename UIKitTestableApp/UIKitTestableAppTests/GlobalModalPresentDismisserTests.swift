@@ -5,6 +5,7 @@ import UIKitAssertions
 
 
 
+@MainActor
 class GlobalModalPresentDismisserTests: XCTestCase {
     func testPresent() {
         let expectation = self.expectation(description: "Awaiting some UIViewControllers are present")
@@ -101,6 +102,7 @@ class GlobalModalPresentDismisserTests: XCTestCase {
     }
 
 
+    @MainActor
     private class MemoryLeakTestDebugInfo {
         func log(index: UInt, window: UIWindow) {
             self.createdWindowLogs.append("\(index): \(window)")
@@ -127,7 +129,7 @@ class GlobalModalPresentDismisserTests: XCTestCase {
 
 
         private var aliveWindowInfo: String {
-            return dumped(UIApplication.shared.windows)
+            return dumped(WindowsReader(whoHaveWindows: UIApplication.shared).windows)
         }
     }
 }

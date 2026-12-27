@@ -4,6 +4,7 @@ import UIKit
 
 /// A fake class for `Navigator`s.
 /// This class behave like `UINavigationController` at somewhere.
+@MainActor
 public final class NavigatorFake: NavigatorProtocol {
     private let globalPresenter: GlobalModalPresenterProtocol
     private let globalDismisser: GlobalModalDismisserProtocol

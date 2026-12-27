@@ -3,6 +3,7 @@ import UIKitTestable
 
 
 
+@MainActor
 class SpyViewControllerTests: XCTestCase {
     func testHistory() {
         let viewController = spyViewController()

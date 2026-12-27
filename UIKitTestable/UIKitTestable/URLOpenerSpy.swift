@@ -5,6 +5,7 @@ import UIKit
 /// A spy class for `URLOpener`s.
 /// This class is useful for capturing calls of `UIApplication#open` for testing.
 /// - SeeAlso: `URLOpenerUsages`
+@MainActor
 public final class URLOpenerSpy: URLOpenerProtocol {
     /// Call arguments of methods of `URLOpenerSpy`.
     public enum CallArgs: Equatable {
@@ -55,7 +56,7 @@ public final class URLOpenerSpy: URLOpenerProtocol {
 
 
     /// Records the call arguments and calls the dynamic base class.
-    public func open(url: URL, completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         self.callArgs.append(.open(url: url, options: nil))
 
         self.inherited.open(url: url, completion: completion)
@@ -63,7 +64,7 @@ public final class URLOpenerSpy: URLOpenerProtocol {
 
 
     /// Records the call arguments and calls the dynamic base class.
-    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping (Bool) -> Void) {
+    public func open(url: URL, options: [UIApplication.OpenExternalURLOptionsKey: Any], completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         self.callArgs.append(.open(url: url, options: options))
 
         self.inherited.open(url: url, options: options, completion: completion)

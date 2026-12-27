@@ -5,6 +5,7 @@ import UIKit
 /// A spy class for `KeyWindowMaker`s.
 /// This class captures calls of methods of the class for testing.
 /// - SeeAlso: `KeyWindowMakerUsages`.
+@MainActor
 public final class KeyWindowMakerSpy: KeyWindowMakerProtocol {
     /// Call arguments of methods of `KeyWindowMakerSpy`.
     public enum CallArgs: Equatable {

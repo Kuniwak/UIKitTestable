@@ -10,6 +10,7 @@ import XCTest
 ///     - testCase: The XCTestCase instance where the function was called.
 ///     - callback: The callback that takes the generated view controller and the notified event.
 /// - Remark: Do not forget to call [`XCTestCase.waitForExpectations`](https://developer.apple.com/documentation/xctest/xctestcase/1500748-waitforexpectations#).
+@MainActor
 public func awaitAnyViewController(
     event expectedEventName: UIKitTestable.ViewControllerEvent.Name,
     on testCase: XCTestCase,
@@ -37,6 +38,7 @@ public func awaitAnyViewController(
 ///     - testCase: The XCTestCase instance where the function was called.
 ///     - callback: The callback that takes the generated view controller.
 /// - Remark: Do not forget to call [`XCTestCase.waitForExpectations`](https://developer.apple.com/documentation/xctest/xctestcase/1500748-waitforexpectations#).
+@MainActor
 public func awaitAnyViewDidAppear(
     on testCase: XCTestCase,
     _ callback: @escaping (UIKitTestable.ObservationViewController) -> Void
@@ -55,6 +57,7 @@ public func awaitAnyViewDidAppear(
 ///     - callback: A callback that takes the generated view controller.
 /// - Remark: Do not forget to call [`XCTestCase.waitForExpectations`](https://developer.apple.com/documentation/xctest/xctestcase/1500748-waitforexpectations#).
 /// - SeeAlso: The actual usage is in [`SpyViewControllerUsages`](https://kuniwak.github.io/UIKitTestable/UIKitTestableAppTests/Classes/SpyViewControllerUsages.html).
+@MainActor
 public func awaitViewDidAppear<ViewController: UIViewController>(
     _ viewController: ViewController,
     on testCase: XCTestCase,

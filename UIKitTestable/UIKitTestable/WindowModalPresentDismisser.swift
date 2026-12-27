@@ -5,6 +5,7 @@ import UIKit
 /// A class for specialized `ModalPresenter`s that can present a UIViewController on a top of view hierarchy unconditionally.
 /// You can present a UIViewController if you does not know what UIViewController is visible.
 /// - SeeAlso: `GlobalModalPresenterUsages`.
+@MainActor
 public final class WindowModalPresentDismisser {
     private let rootViewControllerReadWriter: RootViewControllerReadWriter
     private let keyWindowMaker: KeyWindowMakerProtocol

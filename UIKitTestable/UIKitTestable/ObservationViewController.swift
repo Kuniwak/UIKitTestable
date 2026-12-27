@@ -33,7 +33,10 @@ public final class ObservationViewController: UIViewController {
 
 
     deinit {
-        self.on(event: .willDeinit)
+        // NOTE: UIKit releases UIViewControllers on the main thread.
+        MainActor.assumeIsolated {
+            self.on(event: .willDeinit)
+        }
     }
 
 

@@ -65,7 +65,7 @@ public enum WeakOrUnownedOrStrong<T: AnyObject> {
 
     /// Returns a `WeakOrUnownedOrStrong<T>` as an empty weak reference.
     /// This is useful to verify how behave when a weak reference was released.
-    public static func empty<T>() -> WeakOrUnownedOrStrong<T> {
+    public static func empty() -> WeakOrUnownedOrStrong<T> {
         return .weakReference(Weak())
     }
 }
