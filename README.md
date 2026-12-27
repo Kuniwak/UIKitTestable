@@ -131,7 +131,7 @@ Installation
 Add the package to the `dependencies` in your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Kuniwak/UIKitTestable.git", from: "1.1.0"),
+.package(url: "https://github.com/Kuniwak/UIKitTestable.git", from: "2.0.0"),
 ```
 
 Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.
